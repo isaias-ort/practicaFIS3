@@ -2,6 +2,7 @@ class Book {
   #title;
   #author;
   #pages;
+  #chapters;
 
   constructor(title, author, pages) {
     this.setTitle(title);
@@ -22,7 +23,7 @@ class Book {
   }
 
   getChapters() {
-    // TODO
+    return this.#chapters;
   }
 
   setTitle(title) {
@@ -58,16 +59,26 @@ class Book {
     this.#pages = pages;
   }
 
-  setChapters() {
-    // TODO
+  setChapters(chapters) {
+    if (typeof chapters !== "number" || isNaN(chapters)) {
+      throw new Error("El número de capítulos debe ser un número");
+    }
+    if (chapters < 1 || chapters > 500) {
+      throw new Error("El número de capítulos debe estar entre 1 y 500");
+    }
+    chapters = Math.trunc(chapters);
+    this.#chapters = chapters;
   }
 
   averagePagesPerChapter() {
-    // TODO
+    if (!this.#chapters) {
+      throw new Error("El libro no tiene capítulos definidos");
+    }
+    return this.#pages / this.#chapters;
   }
 
   toString() {
-    return `Título: ${this.#title} Autor: ${this.#author} Páginas: ${this.#pages}`;
+    return `Título: ${this.#title} Autor: ${this.#author} Páginas: ${this.#pages} Capítulos: ${this.#chapters || "N/A"}`;
   }
 }
 

@@ -37,7 +37,14 @@ class Library {
   }
 
   averageChaptersPerBook() {
-    // TODO
+    if (this.#inventory.length === 0) {
+      return 0;
+    }
+    const totalChapters = this.#inventory.reduce((sum, book) => {
+      const chapters = book.getChapters();
+      return sum + (chapters || 0);
+    }, 0);
+    return totalChapters / this.#inventory.length;
   }
 }
 

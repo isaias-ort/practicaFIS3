@@ -29,17 +29,45 @@ describe("Book", () => {
   });
 
   it("check author is a string", () => {
-    // TODO
+    expect(() => (myBook = new Book("Título", 123, 350))).toThrow();
   });
 
   it("check page param is a number", () => {
-    // TODO
+    expect(() => (myBook = new Book("Título", "Autor", "350"))).toThrow();
   });
 
   it("check pages not < 1", () => {
-    // TODO
+    expect(() => (myBook = new Book("Título", "Autor", 0))).toThrow();
   });
   it("toString()", () => {
-    // TODO
+    expect(myBook.toString()).toBe(
+      "Título: Cuentos de la Selva Autor: Horacio Quiroga Páginas: 350 Capítulos: N/A",
+    );
+  });
+
+  it("set and get chapters correctly", () => {
+    myBook.setChapters(10);
+    expect(myBook.getChapters()).toBe(10);
+  });
+
+  it("check chapters is a number", () => {
+    expect(() => myBook.setChapters("10")).toThrow();
+  });
+
+  it("check chapters minimum value is 1", () => {
+    expect(() => myBook.setChapters(0)).toThrow();
+  });
+
+  it("check chapters maximum value is 500", () => {
+    expect(() => myBook.setChapters(501)).toThrow();
+  });
+
+  it("calculate average pages per chapter", () => {
+    myBook.setChapters(10);
+    expect(myBook.averagePagesPerChapter()).toBe(35);
+  });
+
+  it("throw error when calculating average without chapters", () => {
+    expect(() => myBook.averagePagesPerChapter()).toThrow();
   });
 });

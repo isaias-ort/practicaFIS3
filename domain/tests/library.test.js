@@ -32,6 +32,19 @@ describe("Library", () => {
   });
 
   it("throw an error when setting an empty name", () => {
-    // TODO
+    expect(() => myLibrary.setName("")).toThrow();
+  });
+
+  it("calculate average chapters per book", () => {
+    myLibrary.addBook("Cuentos de la Selva", "Horacio Quiroga", 120);
+    myLibrary.addBook("El Hombre que Calculaba", "Malba Tahan", 286);
+    const books = myLibrary.getInventory();
+    books[0].setChapters(10);
+    books[1].setChapters(20);
+    expect(myLibrary.averageChaptersPerBook()).toBe(15);
+  });
+
+  it("return 0 when calculating average chapters for empty library", () => {
+    expect(myLibrary.averageChaptersPerBook()).toBe(0);
   });
 });
