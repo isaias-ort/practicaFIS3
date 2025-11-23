@@ -77,6 +77,16 @@
                 readonly
               />
             </label>
+            <br />
+            <label for="inp-avg-chapters"
+              >Promedio capítulos por libro:
+              <input
+                id="inp-avg-chapters"
+                name="inp-avg-chapters"
+                type="text"
+                readonly
+              />
+            </label>
           </form>
         </div>
         <div
@@ -111,6 +121,18 @@
                 />
               </label>
             </div>
+            <div class="form-row mb-3">
+              <label for="inp-chapters"
+                >Capítulos:
+                <input
+                  id="inp-chapters"
+                  name="inp-chapters"
+                  type="number"
+                  min="1"
+                  max="500"
+                />
+              </label>
+            </div>
             <div class="d-none mb-3" id="add-book-error">
               <p class="text-danger pt-2" id="add-book-error-msg"></p>
             </div>
@@ -131,7 +153,7 @@
           <p id="empty-book-list" class="fs-4">No ha ingresado ningún libro</p>
           <div id="book-list-container" class="container d-none">
             <h2 class="title">Libros</h2>
-            <ul id="book-list" class="list-group-numbered"></ul>
+            <div id="book-list" class="row g-3"></div>
           </div>
         </div>
       </div>
